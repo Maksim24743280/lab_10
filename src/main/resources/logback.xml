@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Аппендер для вывода всех информационных сообщений (INFO и выше) в консоль -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- Формат строки в консоли: время, уровень логирования и текст сообщения -->
+            <pattern>%d{HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Аппендер для записи предупреждений и ошибок в отдельный файл errors.log -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <!-- Имя лог-файла в корне запуска проекта -->
+        <file>errors.log</file>
+        <!-- Режим дозаписи в конец существующего файла при перезапуске -->
+        <append>true</append>
+        <!-- Фильтр по уровню: пропускает в файл только WARN и ERROR -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+        <encoder>
+            <!-- Формат записи в файл: полная дата, уровень, имя класса-логгера и сообщение -->
+            <pattern>%date %-5level %logger - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Корневой логгер с базовым уровнем INFO, направляющий события в оба аппендера -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE" />
+    </root>
+</configuration>
